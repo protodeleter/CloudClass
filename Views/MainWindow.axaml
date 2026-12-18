@@ -2,8 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="AvaloniaApplication1.Views.MainWindow"
         Title="Cosmos DB Manager"
-        Width="600"
-        Height="400">
+        Width="700"
+        Height="500">
 
     <StackPanel Spacing="12"
                 Margin="20">
@@ -43,14 +43,23 @@
             <TabItem Header="All databases">
                 <StackPanel>
                     
-                    <ListBox x:Name="DatabasesList"
-                             Height="250" 
-                             />
+                    
+                    <ComboBox SelectedIndex="0" MaxDropDownHeight="100" x:Name="DatabasesList"
+                              Width="200"
+                              >
+                        
+                    </ComboBox>
                     
                     <TextBlock Margin="5">This is tab 2 content</TextBlock>
                 
                 </StackPanel>
                 
+            </TabItem>
+            
+            <TabItem Header="tab 3">
+                <StackPanel>
+                    <TextBlock>asf</TextBlock>
+                </StackPanel>
             </TabItem>
         </TabControl>
         

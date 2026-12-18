@@ -46,14 +46,14 @@ public sealed class CosmosDbClient : IDisposable
     {
         // Create database if it doesn't exist
         DatabaseResponse response =
-            await _client.CreateDatabaseIfNotExistsAsync(
+            await _client.CreateDatabaseAsync(
                 databaseName);
 
         // Get database reference
         Database database = response.Database;
 
         // Create container if it doesn't exist
-        await database.CreateContainerIfNotExistsAsync(
+        await database.CreateContainerAsync(
             id: containerName,
             partitionKeyPath: partitionKeyPath);
     }

@@ -17,11 +17,14 @@ public partial class MainWindow : Window
         // Initialize the database service once
         _cosmos = new CosmosDbClient();
         
-        Opened += DatabasesList_OnInitialized;
+        Opened += MainWindow_Opened;
 
     }
-    
-    
+
+    private async void isDbExists()
+    {
+        
+    }
 
     private async void CreateDatabase_Click(
         object? sender,
@@ -55,7 +58,7 @@ public partial class MainWindow : Window
                 "Database and container created!";
 
             // callback 
-            DatabasesList_OnInitialized( sender, e);
+            MainWindow_Opened( sender, e);
         }
         catch (Exception ex)
         {
@@ -74,22 +77,18 @@ public partial class MainWindow : Window
         base.OnClosed(e);
     }
 
-    private async void DatabasesList_OnInitialized(object? sender, EventArgs e)
+    private async void MainWindow_Opened(object? sender, EventArgs e)
     {
-        Opened -= DatabasesList_OnInitialized;
-
+        Opened -= MainWindow_Opened;
         try
         {
             var databases = await _cosmos.GetDataBasesAsync();
              DatabasesList.ItemsSource = databases;
-
         }
         catch (Exception exception)
         {
             Console.WriteLine(exception);
             throw;
         }
-
-        
     }
 }
