@@ -2,6 +2,8 @@
 using Microsoft.Azure.Cosmos;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Diagnostics;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -9,15 +11,25 @@ namespace AvaloniaApplication1.Services;
 
 public sealed class CosmosDbClient : IDisposable
 {
+
+
     private readonly CosmosClient _client;
-
-    private const string Endpoint = "https://localhost:8081/";
-
-    private const string Key = "C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==";
 
     public CosmosDbClient()
     {
-// test
+        // test
+
+        string Endpoint =
+            ConfigurationManager.AppSettings["CosmosEndpoint"] ?? throw new Exception("CosmosEndpoint missing");
+
+        string Key =
+            ConfigurationManager.AppSettings["CosmosKey"] ?? throw new Exception("CosmosKey missing");
+
+        string environment =
+            ConfigurationManager.AppSettings["Environment"]!;
+
+
+
         var options = new CosmosClientOptions
         {
             ConnectionMode = ConnectionMode.Gateway
