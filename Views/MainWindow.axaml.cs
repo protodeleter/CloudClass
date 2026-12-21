@@ -1,8 +1,11 @@
-﻿using System;
-using System.Diagnostics;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AvaloniaApplication1.Services;
+using System.Configuration;
+using System;
+
+using System.IO;
+using System.Diagnostics;
 
 namespace AvaloniaApplication1.Views;
 
@@ -20,12 +23,11 @@ public partial class MainWindow : Window
         // Event handler for when the window is opened
         Opened += MainWindow_Opened;
 
+
+
     }
 
-    private async void isDbExists()
-    {
-        
-    }
+
 
     private async void CreateDatabase_Click(
         object? sender,
@@ -52,10 +54,7 @@ public partial class MainWindow : Window
         //    CreateButton.IsEnabled = false;
         //    StatusText.Text = "Creating database...";
 
-        //    await _cosmos.CreateDbAsync(
-        //        databaseName,
-        //        containerName,
-        //        "/id");
+            await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
 
         //    StatusText.Text =
         //        "Database and container created!";

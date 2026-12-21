@@ -4,6 +4,9 @@ using Avalonia.Markup.Xaml;
 using AvaloniaApplication1.Services;
 using AvaloniaApplication1.Views;
 
+
+
+
 namespace AvaloniaApplication1;
 
 public partial class App : Application
@@ -13,7 +16,10 @@ public partial class App : Application
         //AvaloniaXamlLoader.Load(this);
     }
 
-    public override void OnFrameworkInitializationCompleted()
+
+
+
+public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is
             IClassicDesktopStyleApplicationLifetime desktop)
