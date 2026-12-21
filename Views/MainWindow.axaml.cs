@@ -23,6 +23,24 @@ public partial class MainWindow : Window
         // Event handler for when the window is opened
         Opened += MainWindow_Opened;
 
+        Logger lg = new Logger();
+
+
+
+        string myName = ConfigurationManager.AppSettings["myName"] ?? "Unknown";
+        string UserEmail = ConfigurationManager.AppSettings["myEmail"] ?? "Unknown";
+        string UserId = ConfigurationManager.AppSettings["myId"] ?? "Unknown";
+        string Environment = ConfigurationManager.AppSettings["Environment"] ?? "Unknown";
+        string CosmosEndpoint = ConfigurationManager.AppSettings["CosmosEndpoint"] ?? "Unknown";
+        string CosmosKey = ConfigurationManager.AppSettings["CosmosKey"] ?? "Unknown";
+        
+
+        UserInfoTextBlock.Text = $"Welcome, {myName}!";
+        UserEmailBlock.Text = $"Email: {UserEmail}";
+        UserIdBlock.Text = $"ID: {UserId}";
+        EnvironmentBlock.Text = $"Environment: {Environment}";
+        CosmosEndpointBlock.Text = $"Cosmos Endpoint: {CosmosEndpoint}";
+        CosmosKeyBlock.Text = $"Cosmos Key: {CosmosKey}";
 
 
     }
@@ -82,6 +100,9 @@ public partial class MainWindow : Window
     private async void MainWindow_Opened(object? sender, EventArgs e)
     {
         Opened -= MainWindow_Opened;
+
+
+
         try
         {
             var databases = await _cosmos.GetDataBasesAsync();

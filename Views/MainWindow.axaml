@@ -2,18 +2,88 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="AvaloniaApplication1.Views.MainWindow"
         Title="Cosmos DB Manager"
-        Width="700"
-        Height="500">
+        Width="900"
+        Height="600">
 
     <StackPanel Spacing="12"
                 Margin="20">
 
-        
+      
+
         <TabControl Margin="5">
-            <TabItem Header="Db Manager">
+            <TabItem Header="Project Details">
                 <StackPanel>
+                    <TextBlock Text=""
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Margin="0 0 5 0"
+                                x:Name="UserInfoTextBlock"
+                                />
+                    <TextBlock Text=""
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Margin="0 0 5 0"
+                                x:Name="UserEmailBlock"
+                    />
+                    <TextBlock Text=""
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Margin="0 0 5 0"
+                                x:Name="UserIdBlock"
+                    />
+                    <TextBlock Text=""
+                                FontSize="12"
+                                FontWeight="Light"
+                                Margin="0 0 5 0"
+                                x:Name="EnvironmentBlock"
+                    />
+
+                    <TextBlock Text=""
+                                FontSize="12"
+                                FontWeight="Light"
+                                Margin="0 0 5 0"
+                                x:Name="CosmosEndpointBlock"
+                    />
+                    <TextBlock Text=""
+                                FontSize="12"
+                                FontWeight="Light"
+                                Margin="0 0 5 0"
+                                x:Name="CosmosKeyBlock"
+                    />
+
+
+
                     
-                <TextBlock Text="Database Manager"
+                    <TextBlock Text="This is tab 1 content"
+                               Margin="5"/>
+
+                    <Border Background="#252525"
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="15">
+
+                            <TextBox x:Name="JsonEditor"
+                                     Height="300"
+                                     AcceptsReturn="True"
+                                     TextWrapping="NoWrap"
+                                     FontFamily="Consolas"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                     Watermark="JSON file content will appear here"
+                                     IsReadOnly="True"
+                                     />
+              
+                        </Border>
+                </StackPanel>
+
+
+            </TabItem>
+            
+            <TabItem Header="All databases">
+                <StackPanel>
+
+                      <TextBlock Text="Database Manager"
                            FontSize="24"
                            FontWeight="Bold"
                            Margin="0 0 0 15"
@@ -36,12 +106,6 @@
                 <TextBlock x:Name="StatusText"
                            Text="Ready"
                            TextWrapping="Wrap"/>
-                </StackPanel>
-
-            </TabItem>
-            
-            <TabItem Header="All databases">
-                <StackPanel>
                     
                     
                     <ComboBox SelectedIndex="0" MaxDropDownHeight="100" x:Name="DatabasesList"
