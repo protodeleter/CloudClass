@@ -16,7 +16,8 @@ public partial class MainWindow : Window
 
         // Initialize the database service once
         _cosmos = new CosmosDbClient();
-        
+
+        // Event handler for when the window is opened
         Opened += MainWindow_Opened;
 
     }
@@ -36,6 +37,8 @@ public partial class MainWindow : Window
         string containerName =
             ContainerNameTextBox.Text?.Trim() ?? "";
 
+
+
         if (string.IsNullOrWhiteSpace(databaseName) ||
             string.IsNullOrWhiteSpace(containerName))
         {
@@ -44,31 +47,31 @@ public partial class MainWindow : Window
             return;
         }
 
-        try
-        {
-            CreateButton.IsEnabled = false;
-            StatusText.Text = "Creating database...";
+        //try
+        //{
+        //    CreateButton.IsEnabled = false;
+        //    StatusText.Text = "Creating database...";
 
-            await _cosmos.CreateDbAsync(
-                databaseName,
-                containerName,
-                "/id");
+        //    await _cosmos.CreateDbAsync(
+        //        databaseName,
+        //        containerName,
+        //        "/id");
 
-            StatusText.Text =
-                "Database and container created!";
+        //    StatusText.Text =
+        //        "Database and container created!";
 
-            // callback 
-            MainWindow_Opened( sender, e);
-        }
-        catch (Exception ex)
-        {
-            StatusText.Text =
-                $"Error: {ex.GetBaseException().Message}";
-        }
-        finally
-        {
-            CreateButton.IsEnabled = true;
-        }
+        //    // callback 
+        //    MainWindow_Opened( sender, e);
+        //}
+        //catch (Exception ex)
+        //{
+        //    StatusText.Text =
+        //        $"Error: {ex.GetBaseException().Message}";
+        //}
+        //finally
+        //{
+        //    CreateButton.IsEnabled = true;
+        //}
     }
 
     protected override void OnClosed(EventArgs e)
