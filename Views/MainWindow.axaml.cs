@@ -42,9 +42,17 @@ public partial class MainWindow : Window
         CosmosEndpointBlock.Text = $"Cosmos Endpoint: {CosmosEndpoint}";
         CosmosKeyBlock.Text = $"Cosmos Key: {CosmosKey}";
 
-
+        load_logs();
     }
 
+
+    private void RefreshLogs_Click(object? sender,
+        RoutedEventArgs e)
+    {
+
+        load_logs();
+
+    }
 
 
     private async void CreateDatabase_Click(
@@ -100,9 +108,6 @@ public partial class MainWindow : Window
     private async void MainWindow_Opened(object? sender, EventArgs e)
     {
         Opened -= MainWindow_Opened;
-
-
-
         try
         {
             var databases = await _cosmos.GetDataBasesAsync();
@@ -112,6 +117,22 @@ public partial class MainWindow : Window
         {
             Console.WriteLine(exception);
             throw;
+        }
+    }
+
+    private void load_logs()
+    {
+        string logFilePath = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "../../../logs/app.log")
+        );
+        if (File.Exists(logFilePath))
+        {
+            string[] logLines = File.ReadAllLines(logFilePath);
+            LogsTextBox.Text = string.Join(Environment.NewLine, logLines);
+        }
+        else
+        {
+            LogsTextBox.Text = "Log file not found.";
         }
     }
 }

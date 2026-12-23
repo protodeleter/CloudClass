@@ -11,13 +11,11 @@ namespace AvaloniaApplication1.Services
 
         public Logger()
         {
-            string filePath = Path.GetFullPath("Logs/app.log");
+            string filePath = Path.GetFullPath(
+                Path.Combine(AppContext.BaseDirectory, "../../../Logs/app.log")
+            );
 
-
-            //Console.WriteLine(Path.GetFullPath());
-
-            File.Create(filePath).Dispose();
-
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
         }
         private static string GetFilePath( [CallerFilePath] string path = "")
         {
@@ -27,7 +25,7 @@ namespace AvaloniaApplication1.Services
         {
             // Log to console
             // Log to file
-            string logFilePath = "application.log";
+            string logFilePath = Path.GetFullPath("logs/app.log");
             File.AppendAllText(logFilePath, $"[{DateTime.Now}] {message}{Environment.NewLine}");
         }
 

@@ -63,7 +63,7 @@
                             CornerRadius="8"
                             Padding="15">
 
-                            <TextBox x:Name="JsonEditor"
+                            <TextBox x:Name="LogsTextBox"
                                      Height="300"
                                      AcceptsReturn="True"
                                      TextWrapping="NoWrap"
@@ -73,8 +73,12 @@
                                      Watermark="JSON file content will appear here"
                                      IsReadOnly="True"
                                      />
+                       
               
                         </Border>
+                     <Button Content="Refresh logs"
+                                Margin="0 10 0 0"
+                                Click="RefreshLogs_Click"/>
                 </StackPanel>
 
 
