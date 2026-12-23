@@ -13,13 +13,13 @@ public partial class App : Application
 {
     public override void Initialize()
     {
-        AvaloniaXamlLoader.Load(this);
+        //AvaloniaXamlLoader.Load(this);
     }
 
 
 
 
-public override void OnFrameworkInitializationCompleted()
+    public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is
             IClassicDesktopStyleApplicationLifetime desktop)
@@ -28,10 +28,7 @@ public override void OnFrameworkInitializationCompleted()
             var cosmos = new CosmosDbClient();
 
             // Inject it into the ViewModel
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainWindow()
-            };
+            desktop.MainWindow = new MainWindow();
 
             // Dispose when the application exits
             desktop.Exit += (_, _) => cosmos.Dispose();

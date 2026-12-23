@@ -5,14 +5,13 @@ using System.Configuration;
 using System;
 
 using System.IO;
-using System.Diagnostics;
 
 namespace AvaloniaApplication1.Views;
 
 public partial class MainWindow : Window
 {
     private readonly CosmosDbClient _cosmos;
-
+    private string LogFilePath = ConfigurationManager.AppSettings["LogFilePath"] ?? "../../../logs/app.log";
     public MainWindow()
     {
         InitializeComponent();
@@ -25,15 +24,12 @@ public partial class MainWindow : Window
 
         Logger lg = new Logger();
 
-
-
         string myName = ConfigurationManager.AppSettings["myName"] ?? "Unknown";
         string UserEmail = ConfigurationManager.AppSettings["myEmail"] ?? "Unknown";
         string UserId = ConfigurationManager.AppSettings["myId"] ?? "Unknown";
         string Environment = ConfigurationManager.AppSettings["Environment"] ?? "Unknown";
         string CosmosEndpoint = ConfigurationManager.AppSettings["CosmosEndpoint"] ?? "Unknown";
         string CosmosKey = ConfigurationManager.AppSettings["CosmosKey"] ?? "Unknown";
-        
 
         UserInfoTextBlock.Text = $"Welcome, {myName}!";
         UserEmailBlock.Text = $"Email: {UserEmail}";
@@ -41,6 +37,7 @@ public partial class MainWindow : Window
         EnvironmentBlock.Text = $"Environment: {Environment}";
         CosmosEndpointBlock.Text = $"Cosmos Endpoint: {CosmosEndpoint}";
         CosmosKeyBlock.Text = $"Cosmos Key: {CosmosKey}";
+        LogPathBlock.Text = $"Log File Path: {Path.GetFullPath(LogFilePath)}";
 
         load_logs();
     }
@@ -49,9 +46,15 @@ public partial class MainWindow : Window
     private void RefreshLogs_Click(object? sender,
         RoutedEventArgs e)
     {
-
         load_logs();
+    }
 
+    private void Clear_Logs_Click(object? sender, RoutedEventArgs e)
+    {
+        Console.WriteLine(e.Source);
+        Console.WriteLine(e.RoutedEvent);
+
+        Console.WriteLine(sender);
     }
 
 
@@ -80,7 +83,7 @@ public partial class MainWindow : Window
         //    CreateButton.IsEnabled = false;
         //    StatusText.Text = "Creating database...";
 
-            await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
+        await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
 
         //    StatusText.Text =
         //        "Database and container created!";
@@ -111,7 +114,7 @@ public partial class MainWindow : Window
         try
         {
             var databases = await _cosmos.GetDataBasesAsync();
-             DatabasesList.ItemsSource = databases;
+            DatabasesList.ItemsSource = databases;
         }
         catch (Exception exception)
         {
@@ -120,19 +123,47 @@ public partial class MainWindow : Window
         }
     }
 
-    private void load_logs()
+    private async void SendLogs_Click(object? sender, RoutedEventArgs e)
     {
-        string logFilePath = Path.GetFullPath(
-            Path.Combine(AppContext.BaseDirectory, "../../../logs/app.log")
-        );
-        if (File.Exists(logFilePath))
+
+      
+        if (LogsTextBox != null)
         {
-            string[] logLines = File.ReadAllLines(logFilePath);
-            LogsTextBox.Text = string.Join(Environment.NewLine, logLines);
+            string logLines = File.ReadAllText(Logger.GetLogs());
+            Mailer mailer = new Mailer();
+
+            string logEmail = "" +
+                "Your logs." +
+                "\n" +
+                "\n" +
+                logLines;
+
+
+            await mailer.SendEmailAsync("pavel.nsnv@gmail.com", "C# app logs", logEmail);
         }
-        else
+
+
+    }
+
+    private void TabControl_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source is TabControl tabControl)
         {
-            LogsTextBox.Text = "Log file not found.";
+            var selectedTab = tabControl.SelectedItem as TabItem;
+
+            if (selectedTab != null && selectedTab.Header.ToString() == "Project Details")
+            {
+                load_logs();
+            }
         }
+    }
+
+    private async void load_logs()
+    {
+            if (LogsTextBox != null)
+            {
+                LogsTextBox.Text = Logger.GetLogs();
+            }
+       
     }
 }
