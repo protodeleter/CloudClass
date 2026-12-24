@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Avalonia.Controls.Shapes;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
+using Path = System.IO.Path;
 
 namespace AvaloniaApplication1.Services
 {
@@ -14,11 +16,16 @@ namespace AvaloniaApplication1.Services
 
         public Logger()
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+            CreateLogFile();
         }
         private static string GetFilePath([CallerFilePath] string path = "")
         {
             return path;
+        }
+
+        public static void CreateLogFile()
+        {
+            File.WriteAllText(filePath, "Log file created!");
         }
         public static void Log(string message)
         {
@@ -38,11 +45,10 @@ namespace AvaloniaApplication1.Services
             if (File.Exists(filePath))
             {
                 string[] logLines = File.ReadAllLines(filePath);
-               
-                    return string.Join(Environment.NewLine, logLines);
+                return string.Join(Environment.NewLine, logLines);
             }
 
-           return "Log file not found.";
+            return "Log file not found.";
         }
     }
 }

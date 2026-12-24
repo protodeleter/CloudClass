@@ -51,7 +51,7 @@ public sealed class CosmosDbClient : IDisposable
     }
 
     // Create database and container if they don't exist
-    public async Task CreateDbAsync(
+    public async Task<bool> CreateDbAsync(
         string databaseName,
         string containerName,
         string partitionKeyPath = "/id")
@@ -64,10 +64,19 @@ public sealed class CosmosDbClient : IDisposable
         // Get database reference
         Database database = response.Database;
 
+        try
+        {
         // Create container if it doesn't exist
-        await database.CreateContainerAsync(
-            id: containerName,
-            partitionKeyPath: partitionKeyPath);
+            await database.CreateContainerAsync(
+                id: containerName,
+                partitionKeyPath: partitionKeyPath);
+            return true;
+        } catch ( Exception e )
+        {
+            Logger.Log(e.Message);
+            return false;
+        }
+
     }
 
     // Verify an existing container

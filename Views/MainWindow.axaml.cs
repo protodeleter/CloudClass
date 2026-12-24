@@ -51,10 +51,8 @@ public partial class MainWindow : Window
 
     private void Clear_Logs_Click(object? sender, RoutedEventArgs e)
     {
-        Console.WriteLine(e.Source);
-        Console.WriteLine(e.RoutedEvent);
-
-        Console.WriteLine(sender);
+        Logger.ClearLogs();
+        load_logs();
     }
 
 
@@ -68,8 +66,6 @@ public partial class MainWindow : Window
         string containerName =
             ContainerNameTextBox.Text?.Trim() ?? "";
 
-
-
         if (string.IsNullOrWhiteSpace(databaseName) ||
             string.IsNullOrWhiteSpace(containerName))
         {
@@ -78,28 +74,35 @@ public partial class MainWindow : Window
             return;
         }
 
-        //try
-        //{
-        //    CreateButton.IsEnabled = false;
-        //    StatusText.Text = "Creating database...";
+        try
+        {
+            CreateButton.IsEnabled = false;
+            StatusText.Text = "Creating database...";
 
-        await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
+            bool res = await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
 
-        //    StatusText.Text =
-        //        "Database and container created!";
 
-        //    // callback 
-        //    MainWindow_Opened( sender, e);
-        //}
-        //catch (Exception ex)
-        //{
-        //    StatusText.Text =
-        //        $"Error: {ex.GetBaseException().Message}";
-        //}
-        //finally
-        //{
-        //    CreateButton.IsEnabled = true;
-        //}
+            if(res)
+            {
+                StatusText.Text =
+                    "Database and container created!";
+            } else
+            {
+                StatusText.Text =
+                    "Some error occured!";
+            }
+            // callback 
+            MainWindow_Opened(sender, e);
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text =
+                $"Error: {ex.GetBaseException().Message}";
+        }
+        finally
+        {
+            CreateButton.IsEnabled = true;
+        }
     }
 
     protected override void OnClosed(EventArgs e)
@@ -125,21 +128,26 @@ public partial class MainWindow : Window
 
     private async void SendLogs_Click(object? sender, RoutedEventArgs e)
     {
-
-      
         if (LogsTextBox != null)
         {
-            string logLines = File.ReadAllText(Logger.GetLogs());
+            string logLines = Logger.GetLogs();
             Mailer mailer = new Mailer();
-
             string logEmail = "" +
                 "Your logs." +
                 "\n" +
                 "\n" +
                 logLines;
 
+            bool success = await mailer.SendEmailAsync("pavel.nsnv@gmail.com", "C# app logs", logEmail);
 
-            await mailer.SendEmailAsync("pavel.nsnv@gmail.com", "C# app logs", logEmail);
+            if (success)
+            {
+                StatusText.Text = "Email sent";
+            }
+            else
+            {
+                StatusText.Text = "Some error occured";
+            }
         }
 
 
@@ -158,12 +166,17 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Recreacte_Logs_Click(object? sender, RoutedEventArgs e)
+    {
+        Logger.CreateLogFile();
+        load_logs();
+    }
+
     private async void load_logs()
     {
-            if (LogsTextBox != null)
-            {
-                LogsTextBox.Text = Logger.GetLogs();
-            }
-       
+        if (LogsTextBox != null)
+        {
+            LogsTextBox.Text = Logger.GetLogs();
+        }
     }
 }

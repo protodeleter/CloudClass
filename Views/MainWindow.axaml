@@ -52,10 +52,6 @@
                                Margin="0 0 5 0"
                                x:Name="CosmosKeyBlock"
                                />
-
-
-
-
                     <TextBlock x:Name="LogPathBlock"
                                FontSize="12"
                                FontWeight="Light"
@@ -100,6 +96,10 @@
                         <Button Content="Clear Logs"
                                 Margin="10 10 0 0"
                                 Click="Clear_Logs_Click"/>
+                        <Button Content="Recreate Log file"
+                                Margin="10 10 0 0"
+                                Click="Recreacte_Logs_Click"
+                                />
 
                     </WrapPanel>
                 </StackPanel>
@@ -109,39 +109,53 @@
 
             <TabItem Header="All databases">
                 <StackPanel>
-
                     <TextBlock Text="Database Manager"
                                FontSize="24"
                                FontWeight="Bold"
                                Margin="0 0 0 15"
                                />
 
-                    <TextBox x:Name="DatabaseNameTextBox"
-                             PlaceholderText="Database Name"
-                             Margin="0 0 0 15"
-                             />
+                    <Grid ColumnDefinitions="200,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="20"
+                          RowSpacing="20">
 
-                    <TextBox x:Name="ContainerNameTextBox"
-                             PlaceholderText="Container Name"
-                             Margin="0 0 0 15"
-                             />
+                        <!-- Row 0: Database name -->
+                        <TextBox x:Name="DatabaseNameTextBox"
+                                 PlaceholderText="Database Name"
+                                 Grid.Column="0"
+                                 Grid.Row="0" />
 
-                    <Button x:Name="CreateButton"
-                            Content="Create Database"
-                            Click="CreateDatabase_Click"/>
+                        <!-- Row 1: Container name -->
+                        <TextBox x:Name="ContainerNameTextBox"
+                                 PlaceholderText="Container Name"
+                                 Grid.Column="0"
+                                 Grid.Row="1" />
 
-                    <TextBlock x:Name="StatusText"
-                               Text="Ready"
-                               TextWrapping="Wrap"/>
+                        <!-- Row 2: Create button -->
+                        <Button x:Name="CreateButton"
+                                Content="Create Database"
+                                Click="CreateDatabase_Click"
+                                Grid.Column="0"
+                                Grid.Row="2" />
+
+                        <!-- Row 0, Column 1: Databases -->
+                        <ComboBox x:Name="DatabasesList"
+                                  PlaceholderText="Select Database"
+                                  MaxDropDownHeight="100"
+                                  Grid.Column="1"
+                                  Grid.Row="0" />
+
+                        <!-- Row 1, Column 1: Text -->
+                        <TextBlock Text="This is tab 2 content"
+                                   VerticalAlignment="Center"
+                                   Grid.Column="1"
+                                   Grid.Row="1" />
+
+                    </Grid>
 
 
-                    <ComboBox SelectedIndex="0" MaxDropDownHeight="100" x:Name="DatabasesList"
-                              Width="200"
-                              >
 
-                    </ComboBox>
-
-                    <TextBlock Margin="5">This is tab 2 content</TextBlock>
 
                 </StackPanel>
 
@@ -154,6 +168,8 @@
             </TabItem>
         </TabControl>
 
-
+        <TextBlock x:Name="StatusText"
+                   Text="Ready"
+                   TextWrapping="Wrap"/>
     </StackPanel>
 </Window>

@@ -10,7 +10,7 @@ namespace AvaloniaApplication1.Services
 
     public class Mailer
     {
-        public async Task SendEmailAsync(string toAddress, string subject, string bodyText)
+        public async Task<bool> SendEmailAsync(string toAddress, string subject, string bodyText)
         {
             var message = new MimeMessage();
             message.From.Add(new MailboxAddress("Your App", "pavel.nsnv@gmail.com"));
@@ -20,9 +20,21 @@ namespace AvaloniaApplication1.Services
 
             using var client = new SmtpClient();
             await client.ConnectAsync("smtp.gmail.com", 465, SecureSocketOptions.SslOnConnect);
-            await client.AuthenticateAsync("pavel.nsnv@gmail.com", "wbfd lugv dkye rvou");
-            await client.SendAsync(message);
-            await client.DisconnectAsync(true);
+            try
+            {
+                await client.AuthenticateAsync("pavel.nsnv@gmail.com", "haef xbbe joql ysqn");
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+
+                Logger.Log(e.Message);
+                return false;
+            }
+
         }
     }
 }
