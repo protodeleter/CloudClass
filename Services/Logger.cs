@@ -1,49 +1,54 @@
-﻿using System;
+﻿using Avalonia.Controls.Shapes;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
+using Path = System.IO.Path;
 
 namespace AvaloniaApplication1.Services
 {
     public class Logger
     {
-        private readonly string _logFilePath;
+        static readonly string filePath = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "../../../Logs/app.log")
+        );
 
         public Logger()
         {
-            _logFilePath = Path.GetFullPath(
-                Path.Combine(AppContext.BaseDirectory, "../../../Logs/app.log")
-            );
-
-            Directory.CreateDirectory(Path.GetDirectoryName(_logFilePath)!);
-
+            CreateLogFile();
         }
-
-        private static string GetFilePath( [CallerFilePath] string path = "")
+        private static string GetFilePath([CallerFilePath] string path = "")
         {
             return path;
         }
-        public void Log(string message)
+
+        public static void CreateLogFile()
+        {
+            File.WriteAllText(filePath, "Log file created!");
+        }
+        public static void Log(string message)
         {
             // Log to console
             // Log to file
-            File.AppendAllText(this._logFilePath, $"[{DateTime.Now}] {message}{Environment.NewLine}");
+            File.AppendAllText(filePath, $"[{DateTime.Now}] {message}{Environment.NewLine}");
         }
 
-        public string ReadLog()
+        public static void ClearLogs()
         {
-            if (File.Exists(this._logFilePath))
-            {
-                string logContent = File.ReadAllText(this._logFilePath);
-                return logContent;
-            }
-            else
-            {
-                Console.WriteLine("Log file does not exist.");
-                return string.Empty;
-            }
+            File.WriteAllText(filePath, "");
         }
 
+
+        public static string GetLogs()
+        {
+            if (File.Exists(filePath))
+            {
+                string[] logLines = File.ReadAllLines(filePath);
+                return string.Join(Environment.NewLine, logLines);
+            }
+
+            return "Log file not found.";
+        }
     }
 }

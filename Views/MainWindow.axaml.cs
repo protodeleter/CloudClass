@@ -5,14 +5,13 @@ using System.Configuration;
 using System;
 
 using System.IO;
-using System.Diagnostics;
 
 namespace AvaloniaApplication1.Views;
 
 public partial class MainWindow : Window
 {
     private readonly CosmosDbClient _cosmos;
-
+    private string LogFilePath = ConfigurationManager.AppSettings["LogFilePath"] ?? "../../../logs/app.log";
     public MainWindow()
     {
         InitializeComponent();
@@ -25,9 +24,6 @@ public partial class MainWindow : Window
 
         Logger lg = new Logger();
 
-        lg.Log("application started");
-
-
         string myName = ConfigurationManager.AppSettings["myName"] ?? "Unknown";
         string UserEmail = ConfigurationManager.AppSettings["myEmail"] ?? "Unknown";
         string UserId = ConfigurationManager.AppSettings["myId"] ?? "Unknown";
@@ -35,27 +31,30 @@ public partial class MainWindow : Window
         string CosmosEndpoint = ConfigurationManager.AppSettings["CosmosEndpoint"] ?? "Unknown";
         string CosmosKey = ConfigurationManager.AppSettings["CosmosKey"] ?? "Unknown";
 
-
-        
-
-
-        JsonEditor.Text = lg.ReadLog();
-
         UserInfoTextBlock.Text = $"Welcome, {myName}!";
         UserEmailBlock.Text = $"Email: {UserEmail}";
         UserIdBlock.Text = $"ID: {UserId}";
         EnvironmentBlock.Text = $"Environment: {Environment}";
         CosmosEndpointBlock.Text = $"Cosmos Endpoint: {CosmosEndpoint}";
         CosmosKeyBlock.Text = $"Cosmos Key: {CosmosKey}";
+        LogPathBlock.Text = $"Log File Path: {Path.GetFullPath(LogFilePath)}";
 
-
+        load_logs();
     }
 
-    private void RefreshLog_Click(object? sender, RoutedEventArgs e)
+
+    private void RefreshLogs_Click(object? sender,
+        RoutedEventArgs e)
     {
-        Logger lg = new Logger();
-        JsonEditor.Text = lg.ReadLog();
+        load_logs();
     }
+
+    private void Clear_Logs_Click(object? sender, RoutedEventArgs e)
+    {
+        Logger.ClearLogs();
+        load_logs();
+    }
+
 
     private async void CreateDatabase_Click(
         object? sender,
@@ -67,8 +66,6 @@ public partial class MainWindow : Window
         string containerName =
             ContainerNameTextBox.Text?.Trim() ?? "";
 
-
-
         if (string.IsNullOrWhiteSpace(databaseName) ||
             string.IsNullOrWhiteSpace(containerName))
         {
@@ -77,28 +74,35 @@ public partial class MainWindow : Window
             return;
         }
 
-        //try
-        //{
-        //    CreateButton.IsEnabled = false;
-        //    StatusText.Text = "Creating database...";
+        try
+        {
+            CreateButton.IsEnabled = false;
+            StatusText.Text = "Creating database...";
 
-            await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
+            bool res = await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
 
-        //    StatusText.Text =
-        //        "Database and container created!";
 
-        //    // callback 
-        //    MainWindow_Opened( sender, e);
-        //}
-        //catch (Exception ex)
-        //{
-        //    StatusText.Text =
-        //        $"Error: {ex.GetBaseException().Message}";
-        //}
-        //finally
-        //{
-        //    CreateButton.IsEnabled = true;
-        //}
+            if(res)
+            {
+                StatusText.Text =
+                    "Database and container created!";
+            } else
+            {
+                StatusText.Text =
+                    "Some error occured!";
+            }
+            // callback 
+            MainWindow_Opened(sender, e);
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text =
+                $"Error: {ex.GetBaseException().Message}";
+        }
+        finally
+        {
+            CreateButton.IsEnabled = true;
+        }
     }
 
     protected override void OnClosed(EventArgs e)
@@ -110,18 +114,69 @@ public partial class MainWindow : Window
     private async void MainWindow_Opened(object? sender, EventArgs e)
     {
         Opened -= MainWindow_Opened;
-
-
-
         try
         {
             var databases = await _cosmos.GetDataBasesAsync();
-             DatabasesList.ItemsSource = databases;
+            DatabasesList.ItemsSource = databases;
         }
         catch (Exception exception)
         {
             Console.WriteLine(exception);
             throw;
+        }
+    }
+
+    private async void SendLogs_Click(object? sender, RoutedEventArgs e)
+    {
+        if (LogsTextBox != null)
+        {
+            string logLines = Logger.GetLogs();
+            Mailer mailer = new Mailer();
+            string logEmail = "" +
+                "Your logs." +
+                "\n" +
+                "\n" +
+                logLines;
+
+            bool success = await mailer.SendEmailAsync("pavel.nsnv@gmail.com", "C# app logs", logEmail);
+
+            if (success)
+            {
+                StatusText.Text = "Email sent";
+            }
+            else
+            {
+                StatusText.Text = "Some error occured";
+            }
+        }
+
+
+    }
+
+    private void TabControl_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source is TabControl tabControl)
+        {
+            var selectedTab = tabControl.SelectedItem as TabItem;
+
+            if (selectedTab != null && selectedTab.Header.ToString() == "Project Details")
+            {
+                load_logs();
+            }
+        }
+    }
+
+    private void Recreacte_Logs_Click(object? sender, RoutedEventArgs e)
+    {
+        Logger.CreateLogFile();
+        load_logs();
+    }
+
+    private async void load_logs()
+    {
+        if (LogsTextBox != null)
+        {
+            LogsTextBox.Text = Logger.GetLogs();
         }
     }
 }
