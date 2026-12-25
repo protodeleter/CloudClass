@@ -1,9 +1,10 @@
 ﻿using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using AvaloniaApplication1.Services;
-using System.Configuration;
 using System;
-
+using System.Configuration;
 using System.IO;
 
 namespace AvaloniaApplication1.Views;
@@ -63,14 +64,14 @@ public partial class MainWindow : Window
         string databaseName =
             DatabaseNameTextBox.Text?.Trim() ?? "";
 
-        string containerName =
-            ContainerNameTextBox.Text?.Trim() ?? "";
 
-        if (string.IsNullOrWhiteSpace(databaseName) ||
-            string.IsNullOrWhiteSpace(containerName))
+
+        if (string.IsNullOrWhiteSpace(databaseName))
+        //||
+        //string.IsNullOrWhiteSpace(containerName))
         {
             StatusText.Text =
-                "Please enter database and container names.";
+                "Please enter database name.";
             return;
         }
 
@@ -79,14 +80,15 @@ public partial class MainWindow : Window
             CreateButton.IsEnabled = false;
             StatusText.Text = "Creating database...";
 
-            bool res = await _cosmos.CreateDbAsync(databaseName, containerName, "/id");
+            bool res = await _cosmos.CreateDbAsync(databaseName, "/id");
 
 
-            if(res)
+            if (res)
             {
                 StatusText.Text =
-                    "Database and container created!";
-            } else
+                    "Database created!";
+            }
+            else
             {
                 StatusText.Text =
                     "Some error occured!";
@@ -102,6 +104,100 @@ public partial class MainWindow : Window
         finally
         {
             CreateButton.IsEnabled = true;
+        }
+    }
+
+
+    private async void DatabaseNameTextBox_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+
+        if (sender is TextBox textBox)
+        {
+
+            if (Validation.ValidateTextField(textBox.Text!))
+            {
+                textBox.Classes.Remove("invalid");
+            }
+            else
+            {
+                textBox.Classes.Add("invalid");
+            }
+
+        }
+    }
+
+
+    private async void StatusBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (sender is ComboBox comboBox)
+        {
+            if (Validation.ValidateDropDown(comboBox.Text!))
+            {
+                comboBox.Classes.Remove("invalid");
+            }
+            else
+            {
+                comboBox.Classes.Add("invalid");
+            }
+        }
+    }
+
+    private async void CreateContainer_Click(object? sender,
+        RoutedEventArgs e)
+    {
+
+        string containerName =
+         ContainerNameTextBox.Text?.Trim() ?? "";
+
+        string dbName = DatabasesList.SelectedItem as string ?? "";
+
+
+
+        if (!Validation.ValidateDropDown(dbName))
+        {
+            DatabasesList.BorderBrush = new SolidColorBrush(Color.Parse("#FF0000"));
+            StatusText.Text = "Choose Database";
+            return;
+        }
+        else
+        {
+            DatabasesList.ClearValue(TemplatedControl.BorderBrushProperty);
+        }
+
+        if (!Validation.ValidateTextField(containerName))
+        {
+            StatusText.Text = "Please enter Container name.";
+            ContainerNameTextBox.Classes.Add("invalid");
+            return;
+        } else
+        {
+            ContainerNameTextBox.Classes.Remove("invalid");
+        }
+
+
+        try
+        {
+            CreateButton.IsEnabled = false;
+            StatusText.Text = "Creating database...";
+
+            bool res = await _cosmos.CreateContainer(dbName, containerName, "/id");
+
+            if (res)
+            {
+                StatusText.Text =
+                    "Container created!";
+            }
+            else
+            {
+                StatusText.Text =
+                    "Some error occured!";
+            }
+            // callback 
+            MainWindow_Opened(sender, e);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
         }
     }
 
