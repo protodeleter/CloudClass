@@ -25,6 +25,7 @@ public partial class MainWindow : Window
 
         Logger lg = new Logger();
 
+        lg.Log("application started");
 
 
         string myName = ConfigurationManager.AppSettings["myName"] ?? "Unknown";
@@ -33,7 +34,12 @@ public partial class MainWindow : Window
         string Environment = ConfigurationManager.AppSettings["Environment"] ?? "Unknown";
         string CosmosEndpoint = ConfigurationManager.AppSettings["CosmosEndpoint"] ?? "Unknown";
         string CosmosKey = ConfigurationManager.AppSettings["CosmosKey"] ?? "Unknown";
+
+
         
+
+
+        JsonEditor.Text = lg.ReadLog();
 
         UserInfoTextBlock.Text = $"Welcome, {myName}!";
         UserEmailBlock.Text = $"Email: {UserEmail}";
@@ -45,7 +51,11 @@ public partial class MainWindow : Window
 
     }
 
-
+    private void RefreshLog_Click(object? sender, RoutedEventArgs e)
+    {
+        Logger lg = new Logger();
+        JsonEditor.Text = lg.ReadLog();
+    }
 
     private async void CreateDatabase_Click(
         object? sender,

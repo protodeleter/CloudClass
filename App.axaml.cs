@@ -28,10 +28,7 @@ public override void OnFrameworkInitializationCompleted()
             var cosmos = new CosmosDbClient();
 
             // Inject it into the ViewModel
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainWindow()
-            };
+            desktop.MainWindow = new MainWindow();
 
             // Dispose when the application exits
             desktop.Exit += (_, _) => cosmos.Dispose();

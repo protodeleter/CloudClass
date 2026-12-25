@@ -8,27 +8,41 @@ namespace AvaloniaApplication1.Services
 {
     public class Logger
     {
+        private readonly string _logFilePath;
 
         public Logger()
         {
-            string filePath = Path.GetFullPath("Logs/app.log");
+            _logFilePath = Path.GetFullPath(
+                Path.Combine(AppContext.BaseDirectory, "../../../Logs/app.log")
+            );
 
-
-            //Console.WriteLine(Path.GetFullPath());
-
-            File.Create(filePath).Dispose();
+            Directory.CreateDirectory(Path.GetDirectoryName(_logFilePath)!);
 
         }
+
         private static string GetFilePath( [CallerFilePath] string path = "")
         {
             return path;
         }
-        public static void Log(string message)
+        public void Log(string message)
         {
             // Log to console
             // Log to file
-            string logFilePath = "application.log";
-            File.AppendAllText(logFilePath, $"[{DateTime.Now}] {message}{Environment.NewLine}");
+            File.AppendAllText(this._logFilePath, $"[{DateTime.Now}] {message}{Environment.NewLine}");
+        }
+
+        public string ReadLog()
+        {
+            if (File.Exists(this._logFilePath))
+            {
+                string logContent = File.ReadAllText(this._logFilePath);
+                return logContent;
+            }
+            else
+            {
+                Console.WriteLine("Log file does not exist.");
+                return string.Empty;
+            }
         }
 
     }

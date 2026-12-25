@@ -73,8 +73,15 @@
                                      Watermark="JSON file content will appear here"
                                      IsReadOnly="True"
                                      />
+						
               
                         </Border>
+					<Button Content="Refresh Log"
+                                    Click="RefreshLog_Click"
+                                    Margin="0 10 0 0"
+                                    HorizontalAlignment="Left"
+								    x:Name="RefreshLogButton"
+                                    />
                 </StackPanel>
 
 
