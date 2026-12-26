@@ -40,9 +40,23 @@ public partial class MainWindow : Window
         CosmosKeyBlock.Text = $"Cosmos Key: {CosmosKey}";
         LogPathBlock.Text = $"Log File Path: {Path.GetFullPath(LogFilePath)}";
 
+
+
+
+        var textBlock = new TextBlock
+        {
+            Text = "Hello, Avalonia!",
+            
+        };
+        Grid.SetRow(textBlock, 3);
+        Grid.SetColumn(textBlock, 1);
+
+
+
+        GridTableBBB.Children.Add(textBlock);
+
         load_logs();
     }
-
 
     private void RefreshLogs_Click(object? sender,
         RoutedEventArgs e)
@@ -65,15 +79,19 @@ public partial class MainWindow : Window
             DatabaseNameTextBox.Text?.Trim() ?? "";
 
 
+        if (!Validation.ValidateTextField(databaseName))
 
-        if (string.IsNullOrWhiteSpace(databaseName))
-        //||
-        //string.IsNullOrWhiteSpace(containerName))
         {
             StatusText.Text =
                 "Please enter database name.";
+            DatabaseNameTextBox.BorderBrush = new SolidColorBrush(Color.Parse("#FF0000"));
             return;
         }
+        else
+        {
+            DatabaseNameTextBox.ClearValue(TemplatedControl.BorderBrushProperty);
+        }
+
 
         try
         {
@@ -82,11 +100,11 @@ public partial class MainWindow : Window
 
             bool res = await _cosmos.CreateDbAsync(databaseName, "/id");
 
-
             if (res)
             {
                 StatusText.Text =
                     "Database created!";
+                DatabaseNameTextBox.Clear();
             }
             else
             {
@@ -126,8 +144,7 @@ public partial class MainWindow : Window
         }
     }
 
-
-    private async void StatusBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    private async void SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
@@ -155,13 +172,13 @@ public partial class MainWindow : Window
 
         if (!Validation.ValidateDropDown(dbName))
         {
-            DatabasesList.BorderBrush = new SolidColorBrush(Color.Parse("#FF0000"));
+            DatabasesList.Classes.Add("invalid");
             StatusText.Text = "Choose Database";
             return;
         }
         else
         {
-            DatabasesList.ClearValue(TemplatedControl.BorderBrushProperty);
+            DatabasesList.Classes.Remove("invalid");
         }
 
         if (!Validation.ValidateTextField(containerName))
@@ -169,7 +186,8 @@ public partial class MainWindow : Window
             StatusText.Text = "Please enter Container name.";
             ContainerNameTextBox.Classes.Add("invalid");
             return;
-        } else
+        }
+        else
         {
             ContainerNameTextBox.Classes.Remove("invalid");
         }
@@ -186,6 +204,10 @@ public partial class MainWindow : Window
             {
                 StatusText.Text =
                     "Container created!";
+
+                ContainerNameTextBox.Clear();
+                ContainerNameTextBox.Classes.Remove("invalid");
+
             }
             else
             {

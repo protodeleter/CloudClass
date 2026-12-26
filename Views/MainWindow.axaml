@@ -28,9 +28,9 @@
 		<Style Selector="ComboBox.invalid:focus-visible /template/ Border#HighlightBackground">
 			<Setter Property="BorderBrush" Value="Red"/>
 		</Style>
-		
+
 	</Window.Styles>
-	
+
 	<StackPanel Spacing="12"
                 Margin="20">
 
@@ -166,7 +166,7 @@
                                   MaxDropDownHeight="100"
                                   Grid.Column="1"
                                   Grid.Row="0"
-								  SelectionChanged="StatusBox_SelectionChanged"
+								  SelectionChanged="SelectionChanged"
 								  />
 
 						<!-- Row 1: Container name -->
@@ -174,7 +174,7 @@
                                  PlaceholderText="Container Name"
                                  Grid.Column="1"
                                  Grid.Row="1"
-								 								 TextChanged="DatabaseNameTextBox_TextChanged"
+                                 TextChanged="DatabaseNameTextBox_TextChanged"
 
 								 />
 
@@ -187,11 +187,39 @@
 
 
 
-
-
 					</Grid>
 
 
+
+					<TextBlock Text="Database Info"
+		               FontSize="16"
+		               FontWeight="Bold"
+		               Margin="0 30 0 30"
+		               x:Name="DatabaseTable"
+                                           />
+					<Grid ColumnDefinitions="200,300,*" RowDefinitions="Auto" ColumnSpacing="20" RowSpacing="20" x:Name="GridTableBBB">
+
+						<TextBlock x:Name="DatabaseNameTextBlock"
+		                     Grid.Column="0"
+		                     Grid.Row="0"
+							 Text="asf"
+                            />
+
+						<TextBlock x:Name="ContainerNameTextBlock"
+	                         Grid.Column="1"
+	                         Grid.Row="0"
+							 Text="asf"
+                            />
+
+						<TextBlock x:Name="ContainerItems"
+	                         Grid.Column="2"
+	                         Grid.Row="0"
+							 Text="asf"
+                            />
+						
+						
+						
+					</Grid>
 
 
 				</StackPanel>

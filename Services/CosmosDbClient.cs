@@ -26,8 +26,7 @@ public sealed class CosmosDbClient : IDisposable
             ConfigurationManager.AppSettings["CosmosKey"] ?? throw new Exception("CosmosKey missing");
 
         string environment =
-            ConfigurationManager.AppSettings["Environment"]!;
-
+            ConfigurationManager.AppSettings["Environment"] ?? throw new Exception("Environment missing");
 
 
         var options = new CosmosClientOptions
@@ -67,11 +66,8 @@ public sealed class CosmosDbClient : IDisposable
         {
             await database.Client.CreateDatabaseIfNotExistsAsync(
                 id: databaseName);
-
-            // Create container if it doesn't exist
-            //await database.CreateContainerIfNotExistsAsync(
-            //    id: containerName,
-            //    partitionKeyPath: partitionKeyPath);
+    
+            Logger.Log("Database created :" + databaseName);
             return true;
         } catch ( Exception e )
         {
@@ -91,6 +87,9 @@ public sealed class CosmosDbClient : IDisposable
         {
             Database db = _client.GetDatabase(dbName);
             ContainerResponse containerResult = await db.CreateContainerIfNotExistsAsync(containerName, partitionKeyPath);
+
+            Logger.Log("Container created :" + containerName + " at database " + dbName + " Partition key " + partitionKeyPath);
+
             return true;
         }
         catch (Exception e)
