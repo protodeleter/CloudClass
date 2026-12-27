@@ -107,6 +107,52 @@ public sealed class CosmosDbClient : IDisposable
         return false;
     }
 
+    public async Task<List<string>> getContainersByDb(string dbName)
+    {
+        Database database = _client.GetDatabase(dbName);
+
+        List<string> containers = new List<string>();
+        using FeedIterator<ContainerProperties> iterator = database.GetContainerQueryIterator<ContainerProperties>();
+
+        while (iterator.HasMoreResults)
+        {
+            FeedResponse<ContainerProperties> response = await iterator.ReadNextAsync();
+            foreach (ContainerProperties container in response)
+            {
+                containers.Add(container.Id);
+            }
+        }
+
+        return containers;
+    }
+
+    public async Task<int> getCountItemsOfContainer(string containerName, string databaseName)
+    {
+        Container container = _client.GetContainer(
+            databaseName,
+            containerName
+        );
+
+        string query = "SELECT VALUE COUNT(1) FROM c";
+
+        using FeedIterator<int> iterator =
+            container.GetItemQueryIterator<int>(query);
+
+        while (iterator.HasMoreResults)
+        {
+            FeedResponse<int> response =
+                await iterator.ReadNextAsync();
+
+            foreach (int count in response)
+            {
+                return count;
+            }
+        }
+
+        return 0;
+
+    }
+
     // Verify an existing container
     public async Task ConnectAsync(
         string databaseName,

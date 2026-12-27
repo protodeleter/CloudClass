@@ -197,8 +197,9 @@
 		               Margin="0 30 0 30"
 		               x:Name="DatabaseTable"
                                            />
-					<Grid ColumnDefinitions="200,300,*" RowDefinitions="Auto" ColumnSpacing="20" RowSpacing="20" x:Name="GridTableBBB">
+					<Grid ColumnDefinitions="200,300,*" RowDefinitions="Auto,*" ColumnSpacing="20" RowSpacing="20" x:Name="GridTableBBB">
 
+                        <!-- 
 						<TextBlock x:Name="DatabaseNameTextBlock"
 		                     Grid.Column="0"
 		                     Grid.Row="0"
@@ -216,7 +217,7 @@
 	                         Grid.Row="0"
 							 Text="asf"
                             />
-						
+						-->
 						
 						
 					</Grid>

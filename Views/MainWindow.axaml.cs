@@ -4,8 +4,11 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using AvaloniaApplication1.Services;
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
+using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace AvaloniaApplication1.Views;
 
@@ -41,21 +44,84 @@ public partial class MainWindow : Window
         LogPathBlock.Text = $"Log File Path: {Path.GetFullPath(LogFilePath)}";
 
 
-
-
-        var textBlock = new TextBlock
-        {
-            Text = "Hello, Avalonia!",
-            
-        };
-        Grid.SetRow(textBlock, 3);
-        Grid.SetColumn(textBlock, 1);
-
-
-
-        GridTableBBB.Children.Add(textBlock);
+        renderTable();
 
         load_logs();
+    }
+
+
+    private async void renderTable()
+    {
+
+
+
+
+        List<string> databases = await _cosmos.GetDataBasesAsync();
+
+        // Clear existing rows and controls
+        GridTableBBB.Children.Clear();
+        GridTableBBB.RowDefinitions.Clear();
+
+        int row = 0;
+
+        foreach (string dbName in databases)
+        {
+            // Create a row for this database
+            GridTableBBB.RowDefinitions.Add(
+                new RowDefinition(GridLength.Auto));
+
+            // Database name in column 0
+            var databaseText = new TextBlock
+            {
+                Text = dbName
+            };
+
+
+
+            Grid.SetRow(databaseText, row);
+            Grid.SetColumn(databaseText, 0);
+            GridTableBBB.Children.Add(databaseText);
+
+            // Get containers for this database
+            List<string> containers =
+                await _cosmos.getContainersByDb(dbName);
+
+            // Create a panel for the containers
+            var containersPanel = new StackPanel
+            {
+                Spacing = 5
+            };
+
+
+
+
+            foreach (string container in containers)
+            {
+                containersPanel.Children.Add(new TextBlock
+                {
+                    Text = container
+                });
+
+                var cnt = await _cosmos.getCountItemsOfContainer(container, dbName);
+
+                var itemsCount = new TextBlock
+                {
+                    Text = cnt.ToString()
+                };
+                Grid.SetRow(itemsCount, row);
+                Grid.SetColumn(itemsCount, 2);
+            }
+
+
+
+            // Place all containers in column 1
+            Grid.SetRow(containersPanel, row);
+            Grid.SetColumn(containersPanel, 1);
+            GridTableBBB.Children.Add(containersPanel);
+
+            row++;
+        }
+
     }
 
     private void RefreshLogs_Click(object? sender,
