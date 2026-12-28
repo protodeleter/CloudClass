@@ -25,7 +25,10 @@ namespace AvaloniaApplication1.Services
 
         public static void CreateLogFile()
         {
-            File.WriteAllText(filePath, "Log file created!");
+            if (!File.Exists(filePath))
+            {
+                File.WriteAllText(filePath, "Log file created! \n");
+            }
         }
         public static void Log(string message)
         {

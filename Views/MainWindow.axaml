@@ -7,83 +7,83 @@
         MinHeight="800"
         >
 
-	<Window.Styles>
-		<Style Selector="TextBox.invalid /template/ Border#PART_BorderElement">
-			<Setter Property="BorderBrush" Value="Red"/>
-		</Style>
+    <Window.Styles>
+        <Style Selector="TextBox.invalid /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="Red"/>
+        </Style>
 
-		<Style Selector="TextBox.invalid:focus /template/ Border#PART_BorderElement">
-			<Setter Property="BorderBrush" Value="Red"/>
-		</Style>
+        <Style Selector="TextBox.invalid:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="Red"/>
+        </Style>
 
 
-		<Style Selector="ComboBox.invalid /template/ Border#Background">
-			<Setter Property="BorderBrush" Value="Red"/>
-		</Style>
+        <Style Selector="ComboBox.invalid /template/ Border#Background">
+            <Setter Property="BorderBrush" Value="Red"/>
+        </Style>
 
-		<Style Selector="ComboBox.invalid /template/ Border#HighlightBackground">
-			<Setter Property="BorderBrush" Value="Red"/>
-		</Style>
+        <Style Selector="ComboBox.invalid /template/ Border#HighlightBackground">
+            <Setter Property="BorderBrush" Value="Red"/>
+        </Style>
 
-		<Style Selector="ComboBox.invalid:focus-visible /template/ Border#HighlightBackground">
-			<Setter Property="BorderBrush" Value="Red"/>
-		</Style>
+        <Style Selector="ComboBox.invalid:focus-visible /template/ Border#HighlightBackground">
+            <Setter Property="BorderBrush" Value="Red"/>
+        </Style>
 
-	</Window.Styles>
+    </Window.Styles>
 
-	<StackPanel Spacing="12"
+    <StackPanel Spacing="12"
                 Margin="20">
 
 
 
-		<TabControl Margin="5" SelectionChanged="TabControl_OnSelectionChanged">
-			<TabItem Header="Project Details">
-				<StackPanel>
-					<TextBlock Text=""
+        <TabControl Margin="5" SelectionChanged="TabControl_OnSelectionChanged">
+            <TabItem Header="Project Details">
+                <StackPanel>
+                    <TextBlock Text=""
                                FontSize="16"
                                FontWeight="Bold"
                                Margin="0 0 5 0"
                                x:Name="UserInfoTextBlock"
                                />
-					<TextBlock Text=""
+                    <TextBlock Text=""
                                FontSize="16"
                                FontWeight="Bold"
                                Margin="0 0 5 0"
                                x:Name="UserEmailBlock"
                                />
-					<TextBlock Text=""
+                    <TextBlock Text=""
                                FontSize="16"
                                FontWeight="Bold"
                                Margin="0 0 5 0"
                                x:Name="UserIdBlock"
                                />
-					<TextBlock Text=""
+                    <TextBlock Text=""
                                FontSize="12"
                                FontWeight="Light"
                                Margin="0 0 5 0"
                                x:Name="EnvironmentBlock"
                                />
 
-					<TextBlock Text=""
+                    <TextBlock Text=""
                                FontSize="12"
                                FontWeight="Light"
                                Margin="0 0 5 0"
                                x:Name="CosmosEndpointBlock"
                                />
-					<TextBlock Text=""
+                    <TextBlock Text=""
                                FontSize="12"
                                FontWeight="Light"
                                Margin="0 0 5 0"
                                x:Name="CosmosKeyBlock"
                                />
-					<TextBlock x:Name="LogPathBlock"
+                    <TextBlock x:Name="LogPathBlock"
                                FontSize="15"
                                FontWeight="Light"
                                TextWrapping="Wrap"
                                Margin="0 0 5 0"
                                />
 
-					<Border Background="#252525"
+                    <Border Background="#252525"
                             BorderBrush="Gray"
                             BorderThickness="1"
                             CornerRadius="8"
@@ -92,7 +92,7 @@
 
                             >
 
-						<TextBox x:Name="LogsTextBox"
+                        <TextBox x:Name="LogsTextBox"
                                  Height="300"
                                  AcceptsReturn="True"
                                  TextWrapping="NoWrap"
@@ -104,82 +104,82 @@
                                  />
 
 
-					</Border>
+                    </Border>
 
-					<WrapPanel Margin="0 10 0 0"
+                    <WrapPanel Margin="0 10 0 0"
                                HorizontalAlignment="Left">
 
-						<Button Content="Refresh logs"
+                        <Button Content="Refresh logs"
                                 Margin="0 10 0 0"
                                 Click="RefreshLogs_Click"/>
 
-						<Button Content="Send Logs to email"
+                        <Button Content="Send Logs to email"
                                 Margin="10 10 0 0"
                                 Click="SendLogs_Click"/>
 
-						<Button Content="Clear Logs"
+                        <Button Content="Clear Logs"
                                 Margin="10 10 0 0"
                                 Click="Clear_Logs_Click"/>
-						<Button Content="Recreate Log file"
+                        <Button Content="Recreate Log file"
                                 Margin="10 10 0 0"
                                 Click="Recreacte_Logs_Click"
                                 />
 
-					</WrapPanel>
-				</StackPanel>
+                    </WrapPanel>
+                </StackPanel>
 
 
-			</TabItem>
+            </TabItem>
 
-			<TabItem Header="DB Actions">
-				<StackPanel>
-					<TextBlock Text="Database Manager"
+            <TabItem Header="DB Actions">
+                <StackPanel>
+                    <TextBlock Text="Database Manager"
                                FontSize="24"
                                FontWeight="Bold"
                                Margin="0 0 0 15"
                                />
 
-					<Grid ColumnDefinitions="200,300,*"
+                    <Grid ColumnDefinitions="200,300,*"
                           RowDefinitions="Auto,Auto,Auto"
                           ColumnSpacing="20"
                           RowSpacing="20">
 
-						<!-- Row 0: Database name -->
-						<TextBox x:Name="DatabaseNameTextBox"
+                        <!-- Row 0: Database name -->
+                        <TextBox x:Name="DatabaseNameTextBox"
                                  PlaceholderText="Database Name"
                                  Grid.Column="0"
                                  Grid.Row="0"
-								 TextChanged="DatabaseNameTextBox_TextChanged"
-								 />
+                                 TextChanged="DatabaseNameTextBox_TextChanged"
+                                 />
 
-						<!-- Row 2: Create button -->
-						<Button x:Name="CreateButton"
+                        <!-- Row 2: Create button -->
+                        <Button x:Name="CreateButton"
                                 Content="Create Database"
                                 Click="CreateDatabase_Click"
                                 Grid.Column="0"
                                 Grid.Row="2" />
 
 
-						<!-- Row 0, Column 1: Databases -->
-						<ComboBox x:Name="DatabasesList"
+                        <!-- Row 0, Column 1: Databases -->
+                        <ComboBox x:Name="DatabasesList"
                                   PlaceholderText="Select Database"
                                   MaxDropDownHeight="100"
                                   Grid.Column="1"
                                   Grid.Row="0"
-								  SelectionChanged="SelectionChanged"
-								  />
+                                  SelectionChanged="SelectionChanged"
+                                  />
 
-						<!-- Row 1: Container name -->
-						<TextBox x:Name="ContainerNameTextBox"
+                        <!-- Row 1: Container name -->
+                        <TextBox x:Name="ContainerNameTextBox"
                                  PlaceholderText="Container Name"
                                  Grid.Column="1"
                                  Grid.Row="1"
                                  TextChanged="DatabaseNameTextBox_TextChanged"
 
-								 />
+                                 />
 
-						<!-- Row 2: Create button -->
-						<Button x:Name="CreateContainerButton"
+                        <!-- Row 2: Create button -->
+                        <Button x:Name="CreateContainerButton"
                                 Content="Create Container"
                                 Click="CreateContainer_Click"
                                 Grid.Column="1"
@@ -187,55 +187,51 @@
 
 
 
-					</Grid>
+                    </Grid>
+
+                    <WrapPanel Margin="0 10 0 0"
+                               HorizontalAlignment="Left">
+
+                        <TextBlock Text="Database Info"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Margin="0 30 0 30"
+                                   x:Name="DatabaseTable"
+                                   />
+                        <Button x:Name="RefreshTable"
+                                Content="Refresh"
+                                Click="RefreshTable_Click"
+                                Grid.Column="1"
+                                Grid.Row="2" />
+
+                    </WrapPanel>
+
+                    <Border BorderBrush="Gray"
+                            BorderThickness="2"
+                            CornerRadius="0"
+                            Padding="0"
+                            Background="#1E1E1E">
+                        <Grid ColumnDefinitions="200,300,*" RowDefinitions="Auto,*" ColumnSpacing="0" RowSpacing="0" x:Name="GridTableBBB">
 
 
 
-					<TextBlock Text="Database Info"
-		               FontSize="16"
-		               FontWeight="Bold"
-		               Margin="0 30 0 30"
-		               x:Name="DatabaseTable"
-                                           />
-					<Grid ColumnDefinitions="200,300,*" RowDefinitions="Auto,*" ColumnSpacing="20" RowSpacing="20" x:Name="GridTableBBB">
-
-                        <!-- 
-						<TextBlock x:Name="DatabaseNameTextBlock"
-		                     Grid.Column="0"
-		                     Grid.Row="0"
-							 Text="asf"
-                            />
-
-						<TextBlock x:Name="ContainerNameTextBlock"
-	                         Grid.Column="1"
-	                         Grid.Row="0"
-							 Text="asf"
-                            />
-
-						<TextBlock x:Name="ContainerItems"
-	                         Grid.Column="2"
-	                         Grid.Row="0"
-							 Text="asf"
-                            />
-						-->
-						
-						
-					</Grid>
+                        </Grid>
+                    </Border>
 
 
-				</StackPanel>
+                </StackPanel>
 
-			</TabItem>
+            </TabItem>
 
-			<TabItem Header="tab 3">
-				<StackPanel>
-					<TextBlock>asf</TextBlock>
-				</StackPanel>
-			</TabItem>
-		</TabControl>
+            <TabItem Header="tab 3">
+                <StackPanel>
+                    <TextBlock>asf</TextBlock>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
 
-		<TextBlock x:Name="StatusText"
+        <TextBlock x:Name="StatusText"
                    Text="Ready"
                    TextWrapping="Wrap"/>
-	</StackPanel>
+    </StackPanel>
 </Window>

@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+﻿using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -53,75 +54,120 @@ public partial class MainWindow : Window
     private async void renderTable()
     {
 
-
-
-
         List<string> databases = await _cosmos.GetDataBasesAsync();
 
-        // Clear existing rows and controls
         GridTableBBB.Children.Clear();
         GridTableBBB.RowDefinitions.Clear();
 
-        int row = 0;
+        var borderOne = new Border
+        {
+            BorderBrush = new SolidColorBrush(Color.Parse("#DC143C")),
+            BorderThickness = new Avalonia.Thickness(1),
+            Padding = new Thickness(5, 5, 5, 5),
+            Child = new TextBlock{Text = "DataBases"}
+        };
+
+        var borderTwo = new Border
+        {
+            BorderBrush = new SolidColorBrush(Color.Parse("#DC143C")),
+            BorderThickness = new Avalonia.Thickness(1),
+            Padding = new Thickness(5, 5, 5, 5),
+            Child = new TextBlock { Text = "Container" }
+        };
+        var borderThree = new Border
+        {
+            BorderBrush = new SolidColorBrush(Color.Parse("#DC143C")),
+            BorderThickness = new Avalonia.Thickness(1),
+            Padding = new Thickness(5, 5, 5, 5),
+            Child = new TextBlock { Text = "Items" }
+        };
+
+        // Create row 0 for the headers
+        GridTableBBB.RowDefinitions.Add(
+            new RowDefinition(GridLength.Auto));
+
+
+        Grid.SetRow(borderOne, 0);
+        Grid.SetColumn(borderOne, 0);
+        Grid.SetRow(borderTwo, 0);
+        Grid.SetColumn(borderTwo, 1);
+        Grid.SetRow(borderThree, 0);
+        Grid.SetColumn(borderThree, 2);
+
+        GridTableBBB.Children.Add(borderOne);
+        GridTableBBB.Children.Add(borderTwo);
+        GridTableBBB.Children.Add(borderThree);
+        int row = 1;
 
         foreach (string dbName in databases)
         {
-            // Create a row for this database
             GridTableBBB.RowDefinitions.Add(
                 new RowDefinition(GridLength.Auto));
 
-            // Database name in column 0
+            // Column 0: Database name
             var databaseText = new TextBlock
             {
-                Text = dbName
+                Text = dbName,
+                Padding = new Thickness(5, 5, 5, 5),
             };
-
-
 
             Grid.SetRow(databaseText, row);
             Grid.SetColumn(databaseText, 0);
             GridTableBBB.Children.Add(databaseText);
 
-            // Get containers for this database
+            // Get containers
             List<string> containers =
                 await _cosmos.getContainersByDb(dbName);
 
-            // Create a panel for the containers
+            // Column 1: Container names
             var containersPanel = new StackPanel
             {
                 Spacing = 5
             };
 
-
-
+            // Column 2: Item counts
+            var countsPanel = new StackPanel
+            {
+                Spacing = 5,
+                
+            };
 
             foreach (string container in containers)
             {
+                int count = await _cosmos.getCountItemsOfContainer(
+                    container, dbName);
+
                 containersPanel.Children.Add(new TextBlock
                 {
-                    Text = container
+                    Text = container,
+                    Padding = new Thickness(5, 5, 5, 5),
                 });
 
-                var cnt = await _cosmos.getCountItemsOfContainer(container, dbName);
-
-                var itemsCount = new TextBlock
+                countsPanel.Children.Add(new TextBlock
                 {
-                    Text = cnt.ToString()
-                };
-                Grid.SetRow(itemsCount, row);
-                Grid.SetColumn(itemsCount, 2);
+                    Text = count.ToString(),
+                    Padding = new Thickness(5, 5, 5, 5),
+                });
             }
 
-
-
-            // Place all containers in column 1
             Grid.SetRow(containersPanel, row);
             Grid.SetColumn(containersPanel, 1);
             GridTableBBB.Children.Add(containersPanel);
 
+            Grid.SetRow(countsPanel, row);
+            Grid.SetColumn(countsPanel, 2);
+            GridTableBBB.Children.Add(countsPanel);
+
             row++;
         }
 
+
+    }
+
+
+    private void RefreshTable_Click(object? sender, RoutedEventArgs e)
+    {
+        renderTable();
     }
 
     private void RefreshLogs_Click(object? sender,
@@ -171,11 +217,14 @@ public partial class MainWindow : Window
                 StatusText.Text =
                     "Database created!";
                 DatabaseNameTextBox.Clear();
+                renderTable();
+                CreateButton.IsEnabled = true;
             }
             else
             {
                 StatusText.Text =
                     "Some error occured!";
+
             }
             // callback 
             MainWindow_Opened(sender, e);
@@ -205,6 +254,8 @@ public partial class MainWindow : Window
             else
             {
                 textBox.Classes.Add("invalid");
+                CreateButton.IsEnabled = true;
+
             }
 
         }
@@ -273,6 +324,7 @@ public partial class MainWindow : Window
 
                 ContainerNameTextBox.Clear();
                 ContainerNameTextBox.Classes.Remove("invalid");
+                renderTable();
 
             }
             else
